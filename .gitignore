@@ -1,0 +1,58 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# ---- 本项目补充（v0.13.1）----
+# 本机 SDK / Flutter 路径。一旦进仓库，别人 clone 下来会指向不存在的目录，
+# 而且暴露本机的目录结构。每个开发者自己生成。
+/android/local.properties
+**/local.properties
+
+# 签名材料，永远不进仓库
+*.jks
+*.keystore
+*.p12
+android/key.properties
+
+# 构建日志（含本机绝对路径）
+build*.log

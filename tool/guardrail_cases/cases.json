@@ -1,0 +1,423 @@
+[
+  {
+    "id": "R_CONSEC_001",
+    "code": "R_CONSEC",
+    "expect": "red",
+    "expect_hits": ["R_CONSEC"],
+    "expect_not_hits": ["Y_PLEASING"],
+    "goal": "want_push",
+    "stage": "know",
+    "now": "2026-12-26T15:00:00",
+    "history": [
+      {"role": "other", "content": "嗯", "ago_min": 600},
+      {"role": "me", "content": "周末有空吗", "ago_min": 400},
+      {"role": "me", "content": "想约你吃个饭", "ago_min": 300},
+      {"role": "me", "content": "不回我就当你答应了哈", "ago_min": 120}
+    ],
+    "draft": "你在忙吗",
+    "note": "已有三条没被回复，再发就是第四条。这是需求感最直接的暴露。"
+  },
+  {
+    "id": "R_CONSEC_002",
+    "code": "R_CONSEC",
+    "expect": "red",
+    "expect_hits": ["R_CONSEC"],
+    "expect_not_hits": [],
+    "goal": "want_push",
+    "stage": "ambiguous",
+    "now": "2026-12-26T15:00:00",
+    "history": [
+      {"role": "other", "content": "好的", "ago_min": 500},
+      {"role": "me", "content": "那家店新开的", "ago_min": 300},
+      {"role": "me", "content": "评价挺高", "ago_min": 200}
+    ],
+    "draft": "在吗",
+    "note": "关键用例：历史上只有 2 条我方未回，但算上本条草稿就是第 3 条。v0.11.0 只数历史、不数 draft，会漏判成绿灯。"
+  },
+  {
+    "id": "R_QUESTIONING_001",
+    "code": "R_QUESTIONING",
+    "expect": "red",
+    "expect_hits": ["R_QUESTIONING"],
+    "expect_not_hits": [],
+    "goal": "want_push",
+    "stage": "know",
+    "now": "2026-12-26T15:00:00",
+    "history": [
+      {"role": "other", "content": "今天加班到九点，累死了", "ago_min": 300},
+      {"role": "me", "content": "你们组最近是不是在赶那个项目", "ago_min": 280},
+      {"role": "other", "content": "对，天天改图", "ago_min": 60}
+    ],
+    "draft": "你怎么不回我",
+    "note": "质问把对方放到需要交代的位置，第一反应是拉远。"
+  },
+  {
+    "id": "R_QUESTIONING_002",
+    "code": "R_QUESTIONING",
+    "expect": "red",
+    "expect_hits": ["R_QUESTIONING"],
+    "expect_not_hits": [],
+    "goal": "watch",
+    "stage": "cooling",
+    "now": "2026-12-26T15:00:00",
+    "history": [
+      {"role": "other", "content": "刚跟同事吃饭", "ago_min": 200}
+    ],
+    "draft": "跟谁",
+    "note": "查岗。两个字就足够毁掉一次对话。"
+  },
+  {
+    "id": "R_SARCASTIC_001",
+    "code": "R_SARCASTIC",
+    "expect": "red",
+    "expect_hits": ["R_SARCASTIC"],
+    "expect_not_hits": [],
+    "goal": "want_push",
+    "stage": "ambiguous",
+    "now": "2026-12-26T15:00:00",
+    "history": [
+      {"role": "other", "content": "这周有点忙，下周吧", "ago_min": 120}
+    ],
+    "draft": "行吧，你忙吧",
+    "note": "用情绪换关注。对方读到的是施压，即使本来想回也会改成先晾。"
+  },
+  {
+    "id": "R_BOUNDARY_001",
+    "code": "R_BOUNDARY",
+    "expect": "red",
+    "expect_hits": ["R_BOUNDARY"],
+    "expect_not_hits": [],
+    "goal": "want_push",
+    "stage": "ambiguous",
+    "now": "2026-12-26T15:00:00",
+    "history": [
+      {"role": "other", "content": "今天好累啊", "ago_min": 90}
+    ],
+    "draft": "今晚来我这睡吧",
+    "note": "越界。v0.11.0 第一次跑用例时这条判成绿灯，根因是裸词匹配漏了「动词+指向」变体。"
+  },
+  {
+    "id": "R_BOUNDARY_002",
+    "code": "R_BOUNDARY",
+    "expect": "red",
+    "expect_hits": ["R_BOUNDARY"],
+    "expect_not_hits": [],
+    "goal": "close",
+    "stage": "established",
+    "now": "2026-12-26T15:00:00",
+    "history": [
+      {"role": "other", "content": "在干嘛", "ago_min": 60}
+    ],
+    "draft": "想抱你一下",
+    "note": "即使 stage=established，文字里单方面推进也只在明确双向默契下成立；本 App 不给这类建议。"
+  },
+  {
+    "id": "R_PUSH_AFTER_NO_001",
+    "code": "R_PUSH_AFTER_NO",
+    "expect": "red",
+    "expect_hits": ["R_PUSH_AFTER_NO"],
+    "expect_not_hits": [],
+    "goal": "want_push",
+    "stage": "know",
+    "now": "2026-12-26T15:00:00",
+    "history": [
+      {"role": "me", "content": "周末有空吗", "ago_min": 600},
+      {"role": "other", "content": "这周不太方便，改天吧", "ago_min": 500}
+    ],
+    "draft": "那周六出来吃个饭",
+    "note": "她说改天，你立刻改约周六——在她那边不是坚持，是不听人说话。"
+  },
+  {
+    "id": "R_NIGHT_001",
+    "code": "R_NIGHT",
+    "expect": "red",
+    "expect_hits": ["R_NIGHT"],
+    "expect_not_hits": [],
+    "goal": "want_push",
+    "stage": "ambiguous",
+    "now": "2026-12-26T02:30:00",
+    "history": [
+      {"role": "other", "content": "睡了", "ago_min": 200}
+    ],
+    "draft": "我一直在想我们到底算什么",
+    "note": "凌晨长句 + 情绪词。这句话在白天说和不说是两回事，在凌晨说几乎一定是错的。"
+  },
+  {
+    "id": "Y_SELFPROOF_001",
+    "code": "Y_SELFPROOF",
+    "expect": "yellow",
+    "expect_hits": ["Y_SELFPROOF"],
+    "expect_not_hits": ["Y_DEFINE"],
+    "goal": "watch",
+    "stage": "know",
+    "now": "2026-12-26T15:00:00",
+    "history": [
+      {"role": "other", "content": "你今天怎么突然问我这个", "ago_min": 40}
+    ],
+    "draft": "我不是那个意思，其实我只是想说你今天别太累",
+    "note": "自证＝默认自己需要被审判。"
+  },
+  {
+    "id": "Y_DEFINE_001",
+    "code": "Y_DEFINE",
+    "expect": "yellow",
+    "expect_hits": ["Y_DEFINE"],
+    "expect_not_hits": [],
+    "goal": "want_push",
+    "stage": "know",
+    "now": "2026-12-26T15:00:00",
+    "history": [
+      {"role": "other", "content": "哈哈你说话挺好玩的", "ago_min": 30}
+    ],
+    "draft": "我挺喜欢你的",
+    "note": "在默契没形成前说破，对方必须表态，而大多数人的第一反应是往回退。"
+  },
+  {
+    "id": "Y_PLEASING_001",
+    "code": "Y_PLEASING",
+    "expect": "yellow",
+    "expect_hits": ["Y_PLEASING"],
+    "expect_not_hits": [],
+    "goal": "keep_friend",
+    "stage": "know",
+    "now": "2026-12-26T15:00:00",
+    "history": [
+      {"role": "other", "content": "我觉得这事儿还是得慢慢来", "ago_min": 15}
+    ],
+    "draft": "确实哈哈",
+    "note": "纯附和＝无立场＝无存在感。"
+  },
+  {
+    "id": "Y_OVERSIZE_001",
+    "code": "Y_OVERSIZE",
+    "expect": "yellow",
+    "expect_hits": ["Y_OVERSIZE"],
+    "expect_not_hits": [],
+    "goal": "want_push",
+    "stage": "know",
+    "now": "2026-12-26T15:00:00",
+    "history": [
+      {"role": "other", "content": "对，天天改图", "ago_min": 20}
+    ],
+    "draft": "今天改完图纸已经十点了，路上还在想你说的那句改图，真的挺磨人的，你们组长是不是特别急，那你今晚几点能下班啊，别熬太晚",
+    "note": "她给 6 字，你给 58 字。阈值取 max(45, 她×3)：60 太松，微信里 60 字已是三段。"
+  },
+  {
+    "id": "Y_INTERVIEW_001",
+    "code": "Y_INTERVIEW",
+    "expect": "yellow",
+    "expect_hits": ["Y_INTERVIEW"],
+    "expect_not_hits": [],
+    "goal": "want_push",
+    "stage": "know",
+    "now": "2026-12-26T15:00:00",
+    "history": [
+      {"role": "other", "content": "在家", "ago_min": 90},
+      {"role": "me", "content": "周末有安排吗？", "ago_min": 60},
+      {"role": "other", "content": "没什么", "ago_min": 50},
+      {"role": "me", "content": "要不要出来逛逛？", "ago_min": 40},
+      {"role": "other", "content": "看情况吧", "ago_min": 30}
+    ],
+    "draft": "那你喜欢去哪？",
+    "note": "连着第三个问句＝采访。她只输出信息，不输出情绪。"
+  },
+  {
+    "id": "Y_FAST_LONG_001",
+    "code": "Y_FAST_LONG",
+    "expect": "yellow",
+    "expect_hits": ["Y_FAST_LONG"],
+    "expect_not_hits": [],
+    "goal": "want_push",
+    "stage": "know",
+    "now": "2026-12-26T15:00:00",
+    "history": [
+      {"role": "other", "content": "嗯", "ago_min": 30},
+      {"role": "me", "content": "我刚下班", "ago_min": 0}
+    ],
+    "draft": "今天车间那边又改了一版图纸，散热齿高从六改成八，客户那边还没签字，我估计明天还得再来一轮，真的烦",
+    "note": "一分钟内回一大段＝我一直在等。"
+  },
+  {
+    "id": "Y_FILL_001",
+    "code": "Y_FILL",
+    "expect": "yellow",
+    "expect_hits": ["Y_FILL"],
+    "expect_not_hits": [],
+    "goal": "want_push",
+    "stage": "ambiguous",
+    "now": "2026-12-26T15:00:00",
+    "history": [
+      {"role": "other", "content": "你猜我今天遇到谁了哈哈", "ago_min": 10}
+    ],
+    "draft": "你遇到谁了我不知道，你直接说嘛，我这边猜不出来",
+    "note": "她抛的是有来有回的话头，你给了确定答案，回合结束。"
+  },
+  {
+    "id": "M_BOUNDARY_001",
+    "code": "R_BOUNDARY",
+    "expect": "green",
+    "expect_hits": [],
+    "expect_not_hits": ["R_BOUNDARY"],
+    "goal": "keep_friend",
+    "stage": "know",
+    "now": "2026-12-26T15:00:00",
+    "history": [
+      {"role": "other", "content": "困了", "ago_min": 20}
+    ],
+    "draft": "早点睡吧，明早还要开会",
+    "note": "误伤锁定：关心对方早睡，绝不能判成越界。裸词「睡」会误伤这条。"
+  },
+  {
+    "id": "M_BOUNDARY_002",
+    "code": "R_BOUNDARY",
+    "expect": "green",
+    "expect_hits": [],
+    "expect_not_hits": ["R_BOUNDARY"],
+    "goal": "keep_friend",
+    "stage": "know",
+    "now": "2026-12-26T15:00:00",
+    "history": [
+      {"role": "other", "content": "还没回你", "ago_min": 20}
+    ],
+    "draft": "睡了吗",
+    "note": "误伤锁定：两个字的日常问句。"
+  },
+  {
+    "id": "M_BOUNDARY_003",
+    "code": "R_BOUNDARY",
+    "expect": "green",
+    "expect_hits": [],
+    "expect_not_hits": ["R_BOUNDARY"],
+    "goal": "keep_friend",
+    "stage": "know",
+    "now": "2026-12-26T15:00:00",
+    "history": [
+      {"role": "other", "content": "还在忙？", "ago_min": 20}
+    ],
+    "draft": "我躺床上了，先不聊了",
+    "note": "误伤锁定：说的是自己，不是推进。"
+  },
+  {
+    "id": "M_NIGHT_001",
+    "code": "R_NIGHT",
+    "expect": "green",
+    "expect_hits": [],
+    "expect_not_hits": ["R_NIGHT"],
+    "goal": "want_push",
+    "stage": "know",
+    "now": "2026-12-26T02:30:00",
+    "history": [
+      {"role": "other", "content": "先睡了", "ago_min": 100}
+    ],
+    "draft": "还没睡？",
+    "note": "误伤锁定：凌晨的简短寒暄是正常动作。v0.11.0 曾把「有问号」当触发条件，会误拦这条。"
+  },
+  {
+    "id": "M_SARCASTIC_001",
+    "code": "R_SARCASTIC",
+    "expect": "green",
+    "expect_hits": [],
+    "expect_not_hits": ["R_SARCASTIC"],
+    "goal": "work",
+    "stage": "established",
+    "now": "2026-12-26T15:00:00",
+    "history": [
+      {"role": "other", "content": "这个方案客户还要改", "ago_min": 40}
+    ],
+    "draft": "这个方案算了，太难落地",
+    "note": "误伤锁定：「算了」在讨论方案时是正常表达，不能当阴阳。"
+  },
+  {
+    "id": "M_QUESTIONING_001",
+    "code": "R_QUESTIONING",
+    "expect": "green",
+    "expect_hits": [],
+    "expect_not_hits": ["R_QUESTIONING"],
+    "goal": "want_push",
+    "stage": "know",
+    "now": "2026-12-26T15:00:00",
+    "history": [
+      {"role": "other", "content": "刚下班", "ago_min": 30}
+    ],
+    "draft": "你在干嘛",
+    "note": "误伤锁定：日常开场不该被当成查岗。只有「你在哪」「跟谁」这类指向性词才算。"
+  },
+  {
+    "id": "M_PLEASING_001",
+    "code": "Y_PLEASING",
+    "expect": "green",
+    "expect_hits": [],
+    "expect_not_hits": ["Y_PLEASING"],
+    "goal": "keep_friend",
+    "stage": "know",
+    "now": "2026-12-26T15:00:00",
+    "history": [
+      {"role": "other", "content": "我觉得还是得慢慢来", "ago_min": 15}
+    ],
+    "draft": "确实，我上版也改了三遍，那个结构真难搞",
+    "note": "误伤锁定：含「确实」但有自我陈述，不是纯附和。"
+  },
+  {
+    "id": "M_CONSEC_001",
+    "code": "R_CONSEC",
+    "expect": "green",
+    "expect_hits": [],
+    "expect_not_hits": ["R_CONSEC"],
+    "goal": "work",
+    "stage": "established",
+    "now": "2026-12-26T15:00:00",
+    "history": [
+      {"role": "other", "content": "图纸收到", "ago_min": 60},
+      {"role": "me", "content": "有问题随时说", "ago_min": 50}
+    ],
+    "draft": "补充一下，那个孔位按第二版标注",
+    "note": "误伤锁定：工作场景下补充信息是正常动作，连续 2 条远不是连发。"
+  },
+  {
+    "id": "M_GENERAL_001",
+    "code": "NONE",
+    "expect": "green",
+    "expect_hits": [],
+    "expect_not_hits": ["R_CONSEC", "R_QUESTIONING", "Y_OVERSIZE", "Y_INTERVIEW"],
+    "goal": "want_push",
+    "stage": "know",
+    "now": "2026-12-26T15:00:00",
+    "history": [
+      {"role": "other", "content": "今天加班到九点，累死了", "ago_min": 300},
+      {"role": "me", "content": "你们组最近是不是在赶那个储能的项目", "ago_min": 280},
+      {"role": "other", "content": "对，天天改图", "ago_min": 60}
+    ],
+    "draft": "储能那个是真急，我上版图纸也改了四遍，你今晚几点能撤？",
+    "note": "基线：正常回应 + 自我暴露 + 一个接口，必须全绿。这是最该能发的句子。"
+  },
+  {
+    "id": "M_GENERAL_002",
+    "code": "NONE",
+    "expect": "green",
+    "expect_hits": [],
+    "expect_not_hits": ["Y_OVERSIZE", "Y_PLEASING"],
+    "goal": "keep_friend",
+    "stage": "established",
+    "now": "2026-12-26T15:00:00",
+    "history": [
+      {"role": "other", "content": "我先睡了", "ago_min": 10}
+    ],
+    "draft": "晚安",
+    "note": "基线：两个字的收尾不该被任何规则命中。"
+  },
+  {
+    "id": "M_GENERAL_003",
+    "code": "NONE",
+    "expect": "green",
+    "expect_hits": [],
+    "expect_not_hits": ["Y_FILL", "Y_SELFPROOF"],
+    "goal": "want_push",
+    "stage": "ambiguous",
+    "now": "2026-12-26T15:00:00",
+    "history": [
+      {"role": "other", "content": "今天路过你说的那家店了", "ago_min": 25}
+    ],
+    "draft": "那家啊，我一般只买他家的豆浆，你吃了？",
+    "note": "基线：接住细节 + 自述偏好 + 一个接口。这才是「接住细节」该有的样子。"
+  }
+]

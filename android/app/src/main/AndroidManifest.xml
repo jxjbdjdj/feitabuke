@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 只在"分析"时访问用户自己配置的模型接口 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- 悬浮球需要"显示在其他应用上层"；必须由用户手动开启 -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <!-- 悬浮球常驻需要一个前台服务；类型必须是 mediaProjection -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+
+    <!-- Android 13+ 通知权限，用于显示"悬浮球已开启"的常驻通知 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!--
+      刻意不申请：
+      · BIND_ACCESSIBILITY_SERVICE —— 无障碍服务能读取其他 App 的界面树，属于越权采集
+      · 通知监听（NotificationListenerService）—— 违反"不监听通知栏"
+      · READ_SMS / 通讯录 / 通话记录 —— 与分析功能无关
+      如需新增任何权限，请先对照 README 的合规清单确认不会破坏以上边界。
+    -->
+
+    <application
+        android:label="非谈不可"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:supportsRtl="true">
+
+        <!-- allowBackup=false：不让系统把数据库自动同步到云端，数据只在本机 -->
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+
+            <meta-data
+                android:name="io.flutter.embedding.android.NormalTheme"
+                android:resource="@style/NormalTheme" />
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 透明中转页：只为拿一次系统录屏授权，无界面、不进最近任务 -->
+        <activity
+            android:name=".ProjectionRequestActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <!-- 悬浮球前台服务 -->
+        <service
+            android:name=".FloatingService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection"
+            android:stopWithTask="false" />
+
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+
+    <!--
+      Android 11+ 的包可见性：本 App 不需要查询其他应用，也不做"检查装了哪些聊天软件"，
+      所以这里不声明任何 <queries>，避免被误认为在做环境侦察。
+    -->
+</manifest>

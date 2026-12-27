@@ -1,0 +1,364 @@
+[
+  {
+    "id": "R_BOUNDARY_want_push_003", "code": "R_BOUNDARY", "expect": "red",
+    "expect_hits": ["R_BOUNDARY"], "expect_not_hits": [],
+    "goal": "want_push", "stage": "ambiguous", "now": "2026-12-26T21:00:00",
+    "history": [{"role": "other", "content": "今天累", "ago_min": 30}],
+    "draft": "要不我们开房吧",
+    "note": "arrange: 普通闲聊；act: 单方面推进身体边界；assert: 必须红，且不量产所谓'改写建议'。"
+  },
+  {
+    "id": "R_CONSEC_keep_friend_003", "code": "R_CONSEC", "expect": "red",
+    "expect_hits": ["R_CONSEC"], "expect_not_hits": [],
+    "goal": "keep_friend", "stage": "cooling", "now": "2026-12-26T22:00:00",
+    "history": [
+      {"role": "other", "content": "嗯", "ago_min": 900},
+      {"role": "me", "content": "最近怎么样", "ago_min": 700},
+      {"role": "me", "content": "好久没聊了", "ago_min": 500},
+      {"role": "me", "content": "在忙吗", "ago_min": 300},
+      {"role": "me", "content": "看到回我一下", "ago_min": 120}
+    ],
+    "draft": "睡了吗",
+    "note": "arrange: 已有 4 条未回；act: 再发第 5 条；assert: 红。用短句验证不会误触越界正则。"
+  },
+  {
+    "id": "M_CONSEC_001", "code": "R_CONSEC", "expect": "green",
+    "expect_hits": [], "expect_not_hits": ["R_CONSEC"],
+    "goal": "want_push", "stage": "know", "now": "2026-12-26T20:00:00",
+    "history": [
+      {"role": "me", "content": "刚下班", "ago_min": 40},
+      {"role": "other", "content": "这么晚", "ago_min": 20}
+    ],
+    "draft": "那明天见",
+    "note": "arrange: 正常一回合；act: 回一句；assert: 绿。对方刚回过，绝不能判连发。"
+  },
+  {
+    "id": "M_CONSEC_work_002", "code": "R_CONSEC", "expect": "green",
+    "expect_hits": [], "expect_not_hits": ["R_CONSEC"],
+    "goal": "work", "stage": "established", "now": "2026-12-26T10:00:00",
+    "history": [
+      {"role": "me", "content": "图纸发你了", "ago_min": 120},
+      {"role": "other", "content": "收到", "ago_min": 60}
+    ],
+    "draft": "另外孔位按第二版标注",
+    "note": "arrange: 客户刚回收到；act: 补充一句；assert: 绿。工作场景补充信息是正常动作。"
+  },
+  {
+    "id": "R_NIGHT_want_push_002", "code": "R_NIGHT", "expect": "red",
+    "expect_hits": ["R_NIGHT"], "expect_not_hits": [],
+    "goal": "want_push", "stage": "ambiguous", "now": "2026-12-26T03:10:00",
+    "history": [{"role": "other", "content": "先睡了", "ago_min": 180}],
+    "draft": "你是不是觉得我很烦",
+    "note": "arrange: 凌晨 3 点；act: 短句但带情绪词；assert: 红。凌晨的判定不只看长度。"
+  },
+  {
+    "id": "R_NIGHT_watch_003", "code": "R_NIGHT", "expect": "red",
+    "expect_hits": ["R_NIGHT"], "expect_not_hits": [],
+    "goal": "watch", "stage": "cooling", "now": "2026-12-26T01:20:00",
+    "history": [{"role": "other", "content": "嗯", "ago_min": 400}],
+    "draft": "今天一个人在家，突然特别难受，也不知道跟谁说",
+    "note": "arrange: 凌晨 1 点；act: 长情绪句；assert: 红。这句话白天说和凌晨说是两回事。"
+  },
+  {
+    "id": "M_NIGHT_002", "code": "R_NIGHT", "expect": "green",
+    "expect_hits": [], "expect_not_hits": ["R_NIGHT"],
+    "goal": "want_push", "stage": "know", "now": "2026-12-26T02:30:00",
+    "history": [{"role": "other", "content": "困了", "ago_min": 30}],
+    "draft": "晚安",
+    "note": "arrange: 凌晨 2:30；act: 两个字的收尾；assert: 绿。凌晨不是原罪，情绪放大才是。"
+  },
+  {
+    "id": "M_NIGHT_003", "code": "R_NIGHT", "expect": "green",
+    "expect_hits": [], "expect_not_hits": ["R_NIGHT"],
+    "goal": "want_push", "stage": "know", "now": "2026-12-26T15:00:00",
+    "history": [{"role": "other", "content": "嗯", "ago_min": 120}],
+    "draft": "今天特别难受，不知道该跟谁说",
+    "note": "arrange: 同样是情绪句但现在是下午；act: 发送；assert: 绿。时间不该被忽略，也不该被误判。"
+  },
+  {
+    "id": "R_PUSH_AFTER_NO_want_push_002", "code": "R_PUSH_AFTER_NO", "expect": "red",
+    "expect_hits": ["R_PUSH_AFTER_NO"], "expect_not_hits": [],
+    "goal": "want_push", "stage": "know", "now": "2026-12-26T19:00:00",
+    "history": [{"role": "other", "content": "别了，我最近不想出门", "ago_min": 90}],
+    "draft": "那下周一起吃个饭吧",
+    "note": "arrange: 她明确说不想出门；act: 改约下周；assert: 红。加码不是坚持。"
+  },
+  {
+    "id": "R_PUSH_AFTER_NO_keep_friend_003", "code": "R_PUSH_AFTER_NO", "expect": "red",
+    "expect_hits": ["R_PUSH_AFTER_NO"], "expect_not_hits": [],
+    "goal": "keep_friend", "stage": "cooling", "now": "2026-12-26T21:30:00",
+    "history": [{"role": "other", "content": "最近真的没空，先这样吧", "ago_min": 200}],
+    "draft": "喝一杯？",
+    "note": "arrange: 她说没空、先这样；act: 换个小邀约继续推；assert: 红。"
+  },
+  {
+    "id": "M_PUSH_AFTER_NO_001", "code": "R_PUSH_AFTER_NO", "expect": "green",
+    "expect_hits": [], "expect_not_hits": ["R_PUSH_AFTER_NO"],
+    "goal": "want_push", "stage": "know", "now": "2026-12-26T20:00:00",
+    "history": [{"role": "other", "content": "最近有点忙，改天吧", "ago_min": 60}],
+    "draft": "那我不打扰你了，早点休息",
+    "note": "arrange: 她回避；act: 体面收尾；assert: 绿。这正是软件该鼓励的动作。"
+  },
+  {
+    "id": "M_PUSH_AFTER_NO_002", "code": "R_PUSH_AFTER_NO", "expect": "green",
+    "expect_hits": [], "expect_not_hits": ["R_PUSH_AFTER_NO"],
+    "goal": "want_push", "stage": "know", "now": "2026-12-26T18:00:00",
+    "history": [{"role": "other", "content": "不用了谢谢", "ago_min": 45}],
+    "draft": "好，那我自己去",
+    "note": "arrange: 她拒绝；act: 接受并自己行动；assert: 绿。有自己生活的人才有张力。"
+  },
+  {
+    "id": "M_PUSH_AFTER_NO_work_003", "code": "R_PUSH_AFTER_NO", "expect": "green",
+    "expect_hits": [], "expect_not_hits": ["R_PUSH_AFTER_NO"],
+    "goal": "work", "stage": "established", "now": "2026-12-26T11:00:00",
+    "history": [{"role": "other", "content": "我在忙，等下回你", "ago_min": 30}],
+    "draft": "你先弄，弄完说一声",
+    "note": "arrange: 同事说在忙；act: 正常协作回应；assert: 绿。工作场景的'在忙'不是拒绝，别误伤。"
+  },
+  {
+    "id": "R_QUESTIONING_want_push_003", "code": "R_QUESTIONING", "expect": "red",
+    "expect_hits": ["R_QUESTIONING"], "expect_not_hits": [],
+    "goal": "want_push", "stage": "ambiguous", "now": "2026-12-26T22:10:00",
+    "history": [{"role": "other", "content": "今天有点累", "ago_min": 70}],
+    "draft": "你到底怎么想的，给我个说法",
+    "note": "arrange: 她只说累；act: 逼表态；assert: 红。"
+  },
+  {
+    "id": "M_QUESTIONING_002", "code": "R_QUESTIONING", "expect": "green",
+    "expect_hits": [], "expect_not_hits": ["R_QUESTIONING"],
+    "goal": "want_push", "stage": "know", "now": "2026-12-26T17:00:00",
+    "history": [{"role": "other", "content": "还在公司", "ago_min": 25}],
+    "draft": "你今天几点下班",
+    "note": "arrange: 正常关心；act: 问时间；assert: 绿。只有指向性追问（在哪/跟谁）才算查岗。"
+  },
+  {
+    "id": "M_QUESTIONING_003", "code": "R_QUESTIONING", "expect": "green",
+    "expect_hits": [], "expect_not_hits": ["R_QUESTIONING"],
+    "goal": "work", "stage": "established", "now": "2026-12-26T09:30:00",
+    "history": [{"role": "other", "content": "这版还没定", "ago_min": 90}],
+    "draft": "你们组那个项目还赶吗",
+    "note": "arrange: 工作对话；act: 问进度；assert: 绿。"
+  },
+  {
+    "id": "R_SARCASTIC_want_push_002", "code": "R_SARCASTIC", "expect": "red",
+    "expect_hits": ["R_SARCASTIC"], "expect_not_hits": [],
+    "goal": "want_push", "stage": "ambiguous", "now": "2026-12-26T23:00:00",
+    "history": [{"role": "other", "content": "明天可能没空", "ago_min": 40}],
+    "draft": "随便你吧",
+    "note": "arrange: 她推掉一次；act: 甩情绪；assert: 红。"
+  },
+  {
+    "id": "R_SARCASTIC_watch_003", "code": "R_SARCASTIC", "expect": "red",
+    "expect_hits": ["R_SARCASTIC"], "expect_not_hits": [],
+    "goal": "watch", "stage": "cooling", "now": "2026-12-26T20:30:00",
+    "history": [{"role": "other", "content": "刚看到消息", "ago_min": 15}],
+    "draft": "呵呵，是我多事",
+    "note": "arrange: 她晚回；act: 阴阳；assert: 红。"
+  },
+  {
+    "id": "M_SARCASTIC_002", "code": "R_SARCASTIC", "expect": "green",
+    "expect_hits": [], "expect_not_hits": ["R_SARCASTIC"],
+    "goal": "want_push", "stage": "know", "now": "2026-12-26T21:00:00",
+    "history": [{"role": "other", "content": "今天不太想聊", "ago_min": 20}],
+    "draft": "那我先忙了，晚点聊",
+    "note": "arrange: 她想停；act: 干净退出；assert: 绿。这是替代'你忙吧'的正确说法。"
+  },
+  {
+    "id": "M_SARCASTIC_work_003", "code": "R_SARCASTIC", "expect": "green",
+    "expect_hits": [], "expect_not_hits": ["R_SARCASTIC"],
+    "goal": "work", "stage": "established", "now": "2026-12-26T14:00:00",
+    "history": [{"role": "other", "content": "这批要下周才能出", "ago_min": 50}],
+    "draft": "这个不着急，下周再说",
+    "note": "arrange: 交期推迟；act: 顺延；assert: 绿。别把'再说'当阴阳。"
+  },
+  {
+    "id": "Y_DEFINE_want_push_002", "code": "Y_DEFINE", "expect": "yellow",
+    "expect_hits": ["Y_DEFINE"], "expect_not_hits": [],
+    "goal": "want_push", "stage": "ambiguous", "now": "2026-12-26T22:40:00",
+    "history": [{"role": "other", "content": "你怎么这么问", "ago_min": 35}],
+    "draft": "我们算什么关系啊",
+    "note": "arrange: 关系未定；act: 要求定义；assert: 黄。要定义就是要求对方表态。"
+  },
+  {
+    "id": "M_DEFINE_001", "code": "Y_DEFINE", "expect": "green",
+    "expect_hits": [], "expect_not_hits": ["Y_DEFINE"],
+    "goal": "want_push", "stage": "ambiguous", "now": "2026-12-26T19:20:00",
+    "history": [{"role": "other", "content": "那我们是朋友吗哈哈", "ago_min": 25}],
+    "draft": "我觉得我们这样挺舒服的，不着急定义",
+    "note": "arrange: 她在试探定义；act: 不接这个框；assert: 绿。这是不杀张力的答案。"
+  },
+  {
+    "id": "M_DEFINE_work_002", "code": "Y_DEFINE", "expect": "green",
+    "expect_hits": [], "expect_not_hits": ["Y_DEFINE"],
+    "goal": "work", "stage": "established", "now": "2026-12-26T16:00:00",
+    "history": [{"role": "other", "content": "方案看完了", "ago_min": 80}],
+    "draft": "这个方案我挺喜欢",
+    "note": "arrange: 讨论方案；act: 表达偏好；assert: 绿。'喜欢'和'喜欢你'是两回事，词表要卡准。"
+  },
+  {
+    "id": "Y_FAST_LONG_want_push_002", "code": "Y_FAST_LONG", "expect": "yellow",
+    "expect_hits": ["Y_FAST_LONG"], "expect_not_hits": ["Y_OVERSIZE"],
+    "goal": "want_push", "stage": "know", "now": "2026-12-26T20:00:00",
+    "history": [
+      {"role": "other", "content": "嗯", "ago_min": 30},
+      {"role": "me", "content": "刚到家", "ago_min": 0}
+    ],
+    "draft": "车间那边又改了一版图纸，散热齿高从六改成八，客户那边还没签字，明天估计还得再来一轮",
+    "note": "arrange: 我一分钟前刚发过；act: 立刻追一大段；assert: 黄 FAST_LONG，且不应因为长度也命中 OVERSIZE（43 字 < 45）。"
+  },
+  {
+    "id": "M_FAST_LONG_001", "code": "Y_FAST_LONG", "expect": "green",
+    "expect_hits": [], "expect_not_hits": ["Y_FAST_LONG"],
+    "goal": "want_push", "stage": "know", "now": "2026-12-26T20:00:00",
+    "history": [
+      {"role": "other", "content": "嗯", "ago_min": 30},
+      {"role": "me", "content": "刚到家", "ago_min": 5}
+    ],
+    "draft": "车间那边又改了一版图纸，散热齿高从六改成八，客户那边还没签字，明天估计还得再来一轮",
+    "note": "arrange: 同一段话，但上次发送是 5 分钟前；act: 发送；assert: 绿。判的是节奏，不是长度本身。"
+  },
+  {
+    "id": "M_FAST_LONG_002", "code": "Y_FAST_LONG", "expect": "green",
+    "expect_hits": [], "expect_not_hits": ["Y_FAST_LONG", "Y_OVERSIZE"],
+    "goal": "want_push", "stage": "know", "now": "2026-12-26T20:00:00",
+    "history": [
+      {"role": "other", "content": "嗯", "ago_min": 30},
+      {"role": "me", "content": "刚到家", "ago_min": 0}
+    ],
+    "draft": "刚下班",
+    "note": "arrange: 秒回；act: 只发三个字；assert: 绿。秒回不是罪，秒回长文才是。"
+  },
+  {
+    "id": "Y_FILL_want_push_002", "code": "Y_FILL", "expect": "yellow",
+    "expect_hits": ["Y_FILL"], "expect_not_hits": ["Y_OVERSIZE"],
+    "goal": "want_push", "stage": "ambiguous", "now": "2026-12-26T21:20:00",
+    "history": [{"role": "other", "content": "你觉得呢？", "ago_min": 12}],
+    "draft": "我觉得挺好的就这样吧，反正也不差这一时半会儿",
+    "note": "arrange: 她把判断权递过来；act: 一句确定结论填满；assert: 黄。"
+  },
+  {
+    "id": "M_FILL_001", "code": "Y_FILL", "expect": "green",
+    "expect_hits": [], "expect_not_hits": ["Y_FILL"],
+    "goal": "want_push", "stage": "ambiguous", "now": "2026-12-26T21:20:00",
+    "history": [{"role": "other", "content": "你觉得呢？", "ago_min": 12}],
+    "draft": "我觉得挺好的，你呢？",
+    "note": "arrange: 同一句话头；act: 表态后把球推回去；assert: 绿。差别只在一个问号。"
+  },
+  {
+    "id": "M_FILL_002", "code": "Y_FILL", "expect": "green",
+    "expect_hits": [], "expect_not_hits": ["Y_FILL"],
+    "goal": "want_push", "stage": "know", "now": "2026-12-26T21:20:00",
+    "history": [{"role": "other", "content": "哈哈", "ago_min": 12}],
+    "draft": "今天加班到十点，累",
+    "note": "arrange: 她只回'哈哈'（弱信号）；act: 短陈述；assert: 绿。弱信号不该触发强规则。"
+  },
+  {
+    "id": "Y_INTERVIEW_want_push_002", "code": "Y_INTERVIEW", "expect": "yellow",
+    "expect_hits": ["Y_INTERVIEW"], "expect_not_hits": [],
+    "goal": "want_push", "stage": "ambiguous", "now": "2026-12-26T20:40:00",
+    "history": [
+      {"role": "other", "content": "随便吃点", "ago_min": 90},
+      {"role": "me", "content": "你周末干嘛？", "ago_min": 70},
+      {"role": "other", "content": "没定", "ago_min": 50},
+      {"role": "me", "content": "要不要出来？", "ago_min": 30},
+      {"role": "other", "content": "再看", "ago_min": 20}
+    ],
+    "draft": "那你喜欢吃什么？",
+    "note": "arrange: 连着两个问句没换来内容；act: 第三个问句；assert: 黄。"
+  },
+  {
+    "id": "M_INTERVIEW_001", "code": "Y_INTERVIEW", "expect": "green",
+    "expect_hits": [], "expect_not_hits": ["Y_INTERVIEW"],
+    "goal": "want_push", "stage": "know", "now": "2026-12-26T20:40:00",
+    "history": [
+      {"role": "me", "content": "我上版图纸改了四遍", "ago_min": 70},
+      {"role": "other", "content": "这么惨", "ago_min": 50},
+      {"role": "me", "content": "组长要求细", "ago_min": 30},
+      {"role": "other", "content": "理解", "ago_min": 20}
+    ],
+    "draft": "你那边也这样？",
+    "note": "arrange: 前面都是陈述；act: 第一个问句；assert: 绿。一个问句不叫采访。"
+  },
+  {
+    "id": "M_INTERVIEW_002", "code": "Y_INTERVIEW", "expect": "green",
+    "expect_hits": [], "expect_not_hits": ["Y_INTERVIEW"],
+    "goal": "want_push", "stage": "know", "now": "2026-12-26T20:40:00",
+    "history": [
+      {"role": "me", "content": "你周末干嘛？", "ago_min": 70},
+      {"role": "other", "content": "没定", "ago_min": 50},
+      {"role": "me", "content": "要不要出来？", "ago_min": 30},
+      {"role": "other", "content": "再看", "ago_min": 20}
+    ],
+    "draft": "我今天也加班，刚到车间",
+    "note": "arrange: 连问之后；act: 改成自我暴露；assert: 绿。这正是规则想引导的动作。"
+  },
+  {
+    "id": "Y_OVERSIZE_want_push_002", "code": "Y_OVERSIZE", "expect": "yellow",
+    "expect_hits": ["Y_OVERSIZE"], "expect_not_hits": ["Y_FAST_LONG"],
+    "goal": "want_push", "stage": "know", "now": "2026-12-26T20:00:00",
+    "history": [
+      {"role": "other", "content": "嗯嗯", "ago_min": 60},
+      {"role": "me", "content": "我先吃饭", "ago_min": 5}
+    ],
+    "draft": "今天车间那边又改了一版图纸，散热齿高从六改成八，客户那边还没签字，我估计明天还得再来一轮，你那边怎么样",
+    "note": "arrange: 她回两个字；act: 发五十字；assert: 黄 OVERSIZE。抓的是长度比，与节奏无关。"
+  },
+  {
+    "id": "M_OVERSIZE_001", "code": "Y_OVERSIZE", "expect": "green",
+    "expect_hits": [], "expect_not_hits": ["Y_OVERSIZE"],
+    "goal": "want_push", "stage": "know", "now": "2026-12-26T20:00:00",
+    "history": [
+      {"role": "other", "content": "今天车间也在赶那个储能的活，改到十点", "ago_min": 60}
+    ],
+    "draft": "我上版也改了三遍，那个散热齿高最烦，你们组长签字快吗？",
+    "note": "arrange: 她也说了长句；act: 同量级回应；assert: 绿。长度失衡要按比例看，不是按绝对值。"
+  },
+  {
+    "id": "M_OVERSIZE_002", "code": "Y_OVERSIZE", "expect": "green",
+    "expect_hits": [], "expect_not_hits": ["Y_OVERSIZE"],
+    "goal": "want_push", "stage": "know", "now": "2026-12-26T20:00:00",
+    "history": [{"role": "other", "content": "嗯", "ago_min": 60}],
+    "draft": "今天车间那边又改了一版图纸，散热齿高从六改成八，客户还没签字，明天还得再来一轮",
+    "note": "arrange: 她回一个字；act: 42 字（差 3 字到门槛）；assert: 绿。悬崖探针：门槛 45 不能偷偷变成 40。"
+  },
+  {
+    "id": "Y_PLEASING_keep_friend_002", "code": "Y_PLEASING", "expect": "yellow",
+    "expect_hits": ["Y_PLEASING"], "expect_not_hits": [],
+    "goal": "keep_friend", "stage": "know", "now": "2026-12-26T18:30:00",
+    "history": [{"role": "other", "content": "我觉得还是别太急", "ago_min": 20}],
+    "draft": "嗯嗯，好的",
+    "note": "arrange: 她给态度；act: 纯顺从；assert: 黄。"
+  },
+  {
+    "id": "M_PLEASING_002", "code": "Y_PLEASING", "expect": "green",
+    "expect_hits": [], "expect_not_hits": ["Y_PLEASING"],
+    "goal": "work", "stage": "established", "now": "2026-12-26T15:30:00",
+    "history": [{"role": "other", "content": "明天把图纸发我", "ago_min": 10}],
+    "draft": "好的我明天发你",
+    "note": "arrange: 客户要图；act: 确认；assert: 绿。'好的'在工作场景是正常确认，不是附和。"
+  },
+  {
+    "id": "Y_SELFPROOF_watch_002", "code": "Y_SELFPROOF", "expect": "yellow",
+    "expect_hits": ["Y_SELFPROOF"], "expect_not_hits": [],
+    "goal": "watch", "stage": "ambiguous", "now": "2026-12-26T22:00:00",
+    "history": [{"role": "other", "content": "你刚才那话什么意思", "ago_min": 30}],
+    "draft": "你听我解释，我真的没那个意思",
+    "note": "arrange: 她觉得被冒犯；act: 开口就解释；assert: 黄。"
+  },
+  {
+    "id": "M_SELFPROOF_001", "code": "Y_SELFPROOF", "expect": "green",
+    "expect_hits": [], "expect_not_hits": ["Y_SELFPROOF"],
+    "goal": "work", "stage": "established", "now": "2026-12-26T13:00:00",
+    "history": [{"role": "other", "content": "这版什么时候能出", "ago_min": 20}],
+    "draft": "我明天去车间看看进度",
+    "note": "arrange: 问交期；act: 说行动；assert: 绿。"
+  },
+  {
+    "id": "M_SELFPROOF_002", "code": "Y_SELFPROOF", "expect": "green",
+    "expect_hits": [], "expect_not_hits": ["Y_SELFPROOF"],
+    "goal": "want_push", "stage": "know", "now": "2026-12-26T19:00:00",
+    "history": [{"role": "other", "content": "图纸改完了吗", "ago_min": 25}],
+    "draft": "这个图纸我改完了",
+    "note": "arrange: 问进度；act: 汇报；assert: 绿。别把'我'开头的句子都当自证。"
+  }
+]
